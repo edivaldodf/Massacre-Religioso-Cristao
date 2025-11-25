@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Post — Massacres Religiosos no Sudão</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="container card">
+  <a href="index.html" class="button">← Voltar</a>
+  <div id="post"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+function getQueryParam(name){
+  const params = new URLSearchParams(window.location.search);
+  return params.get(name);
+}
+const file = getQueryParam('file');
+if (!file){ document.getElementById('post').innerText = 'Arquivo não especificado.'; }
+else {
+  fetch('/posts/' + file)
+    .then(r => r.text())
+    .then(md => {
+      const content = md.replace(/^---[\s\S]*?---\n?/,'')
+      document.getElementById('post').innerHTML = marked.parse(content);
+    })
+    .catch(err => document.getElementById('post').innerText = 'Erro ao carregar o post.');
+}
+</script>
+</body>
+</html>
